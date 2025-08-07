@@ -16,7 +16,7 @@
     }
   </style>
 </head>
-<body class="text-gray-800">
+{% if obj.username == request.user.username %}
 
   <section class="w-full px-10 py-16 space-y-12">
 
@@ -58,4 +58,9 @@
     {% endif %}
 
   </section>
+  {% else %}
+  <div class="text-center text-red-600 text-xl font-semibold">
+    You are not authorized to view this information.
+  </div>
+  {% endif %}
 {% endblock content %}

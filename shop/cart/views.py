@@ -1,6 +1,7 @@
 from django.shortcuts import render ,redirect
 from products.models import Products
 from .models import CartItem
+from django.contrib.auth.models import User
 # Create your views here.
 
 def view_cart(request):
@@ -27,6 +28,3 @@ def cart_from_remove(request,id):
     cart = CartItem.objects.get(id=id)
     cart.delete()
     return redirect("cart")
-
-def checkout(request):
-    pass

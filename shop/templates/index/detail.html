@@ -47,7 +47,26 @@
         </p>
     </div>
 </div>
-
+<!-- Related Products -->
+<div class="mt-12">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">🛍️ Related Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for item in similar_products %}
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-md transition">
+          <a href="{% url 'detail_product' item.slug %}">
+            <div class="aspect-[4/5] overflow-hidden rounded-md mb-3">
+              <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800">{{ item.name }}</h3>
+            <p class="text-green-600 font-bold mt-1">${{ item.price|floatformat:2 }}</p>
+          </a>
+        </div>
+      {% empty %}
+        <p class="text-gray-500">No related products found.</p>
+      {% endfor %}
+    </div>
+  </div>
+  
 <!-- Comments Section -->
 <div class="max-w-4xl mx-auto mt-12 space-y-6">
     <h2 class="text-2xl font-bold text-gray-800">Comments</h2>

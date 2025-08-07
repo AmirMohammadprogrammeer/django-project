@@ -24,7 +24,8 @@ urlpatterns = [
     path("",include("products.urls")),
     path("accounts/",include("user.urls")),
     path("profile/",include("profiles.urls")),
-    path("cart/",include("cart.urls"))
+    path("cart/",include("cart.urls")),
+    path("checkout/",include("checkout.urls"))
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

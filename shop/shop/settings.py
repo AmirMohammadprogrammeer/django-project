@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'profiles.apps.ProfilesConfig',
     'widget_tweaks',
     'cart',
+    'checkout',
 ]
 
 MIDDLEWARE = [
@@ -138,3 +139,7 @@ EMAIL_USE_TLS = True
 EMAIL_PORT = 587
 EMAIL_HOST_USER = "djangopython955@gmail.com"
 EMAIL_HOST_PASSWORD = "olem tqbn fgpo sqiy"
+
+# settings.py
+TIME_ZONE = 'Asia/Tehran'
+USE_TZ = True

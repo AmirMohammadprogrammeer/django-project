@@ -15,6 +15,9 @@ def list_products(request):
 def detail_product(request,slug):
     obj = get_object_or_404(Products,slug=slug)
     comment = Comment.objects.filter(post=obj)
+
+    filter_product = Products.objects.filter(category=obj.category).exclude(id=obj.id)
+
     if request.method == "POST":
         form_comments = CommentForms(request.POST)
         if form_comments.is_valid():
@@ -28,6 +31,7 @@ def detail_product(request,slug):
     context = {
         'product':obj,
         'comments':comment,
+        'similar_products':filter_product,
         'form_comments':form_comments,
     }
     return render(request,"index/detail.html",context)
